@@ -16,76 +16,58 @@ Custom Cloud Function: /fetchStockData: POST (or HTTPS callable)
 Purpose: Secure proxy to AlphaVantage endpoints (quote, time series) to hide API key.
 
 ## Request and Response Formats
-AlphaVantage GLOBAL_QUOTE:
-Request: Query parameters - function=GLOBAL_QUOTE, symbol (string), apikey (managed server-side).
- Response: JSON example:JSON{
-   "Global Quote": {
-     "01. symbol": "IBM",
-     "02. open": "130.0000",
-     "03. high": "132.5000",
-     "04. low": "129.5000",
-*     "05. price": "130.0000",
-*     "06. volume": "1234567",
-*     "07. latest trading day": "2025-12-17",
-*     "08. previous close": "129.5000",
-*     "09. change": "0.5000",
-*     "10. change percent": "0.3861%"
-*   }
-* }
+AlphaVantage GLOBAL_QUOTE:<br>
+Request: Query parameters - function=GLOBAL_QUOTE, symbol (string), apikey (managed server-side).<br>
+Response: JSON example:JSON{<br>
+  "Global Quote": {<br>
+    "01. symbol": "IBM",<br>
+    "02. open": "130.0000",<br>
+    "03. high": "132.5000",<br>
+    "04. low": "129.5000",<br>
+    "05. price": "130.0000",<br>
+    "06. volume": "1234567",<br>
+    "07. latest trading day": "2025-12-17",<br>
+    "08. previous close": "129.5000",<br>
+    "09. change": "0.5000",<br>
+    "10. change percent": "0.3861%"<br>
+  }<br>
+}<br>
 
 
 
 AlphaVantage TIME_SERIES_DAILY (compact):
-Response: JSON with "Time Series (Daily)" object containing date-keyed OHLCV data.
+Response: JSON with "Time Series (Daily)" object containing date-keyed OHLCV data.<br>
 
-AlphaVantage SYMBOL_SEARCH:
-Request: Query parameters - function=SYMBOL_SEARCH, keywords (string, e.g., "Microsoft" or "MSFT"), apikey (server-side).
-Response: JSON example (for keywords="Microsoft"):JSON{
-  "bestMatches": [
-    {
-      "1. symbol": "MSFT",
-      "2. name": "Microsoft Corporation",
-      "3. type": "Equity",
-      "4. region": "United States",
-      "5. marketOpen": "09:30",
-      "6. marketClose": "16:00",
-      "7. timezone": "UTC-05",
-      "8. currency": "USD",
-      "9. matchScore": "1.0000"
-    },
-    {
-      "1. symbol": "MSE.F",
-      "2. name": "Microsoft Corporation",
-      "3. type": "Equity",
-      "4. region": "Frankfurt",
-      "5. marketOpen": "08:00",
-      "6. marketClose": "20:00",
-      "7. timezone": "UTC+01",
-      "8. currency": "EUR",
-      "9. matchScore": "0.8000"
-    }
-    // Additional matches...
-  ]
-}
-JSON Schema (simplified):JSON{
-  "type": "object",
-  "properties": {
-    "bestMatches": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "1. symbol": { "type": "string" },
-          "2. name": { "type": "string" },
-          "3. type": { "type": "string" },
-          "4. region": { "type": "string" },
-          "8. currency": { "type": "string" },
-          "9. matchScore": { "type": "string" }
-        }
-      }
-    }
-  }
-}
+
+AlphaVantage SYMBOL_SEARCH:<br>
+Request: Query parameters - function=SYMBOL_SEARCH, keywords (string, e.g., "Microsoft" or "MSFT"), apikey (server-side).<br>
+Response: JSON example (for keywords="Microsoft"):JSON{<br>
+  "bestMatches": [<br>
+    {<br>
+      "1. symbol": "MSFT",<br>
+      "2. name": "Microsoft Corporation",<br>
+      "3. type": "Equity",<br>
+      "4. region": "United States",<br>
+      "5. marketOpen": "09:30",<br>
+      "6. marketClose": "16:00",<br>
+      "7. timezone": "UTC-05",<br>
+      "8. currency": "USD",<br>
+      "9. matchScore": "1.0000"<br>
+    },<br>
+    {<br>
+      "1. symbol": "MSE.F",<br>
+      "2. name": "Microsoft Corporation",<br>
+      "3. type": "Equity",<br>
+      "4. region": "Frankfurt",<br>
+      "5. marketOpen": "08:00",<br>
+      "6. marketClose": "20:00",<br>
+      "7. timezone": "UTC+01",<br>
+      "8. currency": "EUR",<br>
+      "9. matchScore": "0.8000"<br>
+    }<br>
+    // Additional matches...<br>
+  ]<br>
+}<br>
 
 Custom Cloud Functions:
 Request: JSON body (e.g., { "symbol": "MSFT" } or { "keywords": "Microsoft" }), with Firebase Authentication header.

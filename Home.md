@@ -3,8 +3,8 @@ Welcome to the InvestSmart wiki!
 Table of contents
 * [Overview](https://github.com/kingrichard20/InvestSmart/wiki/Overview)
 * [Architecture](https://github.com/kingrichard20/InvestSmart/wiki/Architecture)
-* [UX Flow](https://github.com/kingrichard20/InvestSmart/wiki/API-Documentation)
-* [Database Schema](https://github.com/kingrichard20/InvestSmart/wiki/UX-Flow)
+* [UX Flow](https://github.com/kingrichard20/InvestSmart/wiki/UX-Flow)
+* [Database Schema](https://github.com/kingrichard20/InvestSmart/wiki/Database Schema)
 * [Metrics](https://github.com/kingrichard20/InvestSmart/wiki/Metrics)
 * [API Documentation](https://github.com/kingrichard20/InvestSmart/wiki/API-Documentation)
 * [Backend Services](https://github.com/kingrichard20/InvestSmart/wiki/Backend-Services)

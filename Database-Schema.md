@@ -2,40 +2,40 @@
 This outlines the Firestore database structure, ensuring data is organized efficiently for user progress, content, and simulations.
 Database Diagram
 
-
 ## Collections and Documents
-* Users: Stores user profiles. Each document ID is the user's UID.
-* Lessons: Static content for educational modules. Document ID is lesson slug (e.g., "stock-basics").
-* Quizzes: Quiz questions linked to lessons. Document ID is quiz slug.
-* Portfolios: User-specific simulated portfolios. Document ID is auto-generated.
-* Transactions: Records buys/sells in portfolios. Subcollection under Portfolios.
+* user_account (collection): Top-level collection storing user profiles and progress. Each document ID is the user's Firebase Authentication UID.
+* holdings (subcollection): Nested under each user_account document. Stores the user's simulated portfolio holdings.
+* transactions (subcollection): Nested under each user_account document. Records all buy/sell actions in the portfolio simulator.
+* feedback (collection): Top-level collection for user feedback submissions. Document IDs are auto-generated.
 
 ## Fields and Data Types
 ### User Account Collection:
 * email: string
 * displayName: string
-uid: string
-created_time: DateTime
-photo_url: Image Path
-chapter1_is_completed: Boolean
-chapter1_is_completed: Boolean
+* uid: string
+* created_time: timestamp
+* photo_url: string
+* chapter1_is_completed: Boolean
+* chapter2_is_completed: Boolean
+* chapter3_is_completed: Boolean
+* chapter4_is_completed: Boolean
+* chapter5_is_completed: Boolean
+* phone_number: String
 
-* quizScores: array of maps (e.g., [{ quizId: string, score: number }])
-
-### Holdings Subcollection (under user_account):
+### Holdings Subcollection:
 * title: string
 * content: string (Markdown)
 * order: number
 * quizId: string (reference to Quizzes)
 
-### Transactions Subcollection (under user_account):
+### Transactions Subcollection:
 * type: string ("buy" or "sell")
 * symbol: string
 * quantity: number
 * price: number
 * cost: number (set if buy)
 * return: number (set if sale)
-* timestamp: DateTime
+* timestamp: timestamp
 
 ### Feedbak Collection:
 * feedback: string

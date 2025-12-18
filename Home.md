@@ -1,13 +1,13 @@
 Welcome to the InvestSmart wiki!
 
 Table of contents
-* [Overview]()
-* [Architecture]()
-* [UX Flow]()
-* [Database Schema]()
-* [Metrics]()
-* [API Documentation]()
-* [Backend Services]()
+* [Overview](https://github.com/kingrichard20/InvestSmart/wiki/Overview)
+* [Architecture](https://github.com/kingrichard20/InvestSmart/wiki/Architecture)
+* [UX Flow](https://github.com/kingrichard20/InvestSmart/wiki/API-Documentation)
+* [Database Schema](https://github.com/kingrichard20/InvestSmart/wiki/UX-Flow)
+* [Metrics](https://github.com/kingrichard20/InvestSmart/wiki/Metrics)
+* [API Documentation](https://github.com/kingrichard20/InvestSmart/wiki/API-Documentation)
+* [Backend Services](https://github.com/kingrichard20/InvestSmart/wiki/Backend-Services)
 
 ## **About Us — InvestSmart**
 At InvestSmart, we believe financial confidence shouldn’t be reserved for experts. Our mission is to empower students, young adults, and new investors with the tools and knowledge they need to understand the market and build wealth early.
